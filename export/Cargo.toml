@@ -7,8 +7,8 @@ repository.workspace = true
 authors.workspace = true
 
 [dependencies]
-ankhimate-core = { version = "0.1.5", path = "../core" }
-ankhimate-formats = { version = "0.1.5", path = "../formats" }
+ankhimate-core = { version = "0.1.6", path = "../core" }
+ankhimate-formats = { version = "0.1.6", path = "../formats" }
 image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp"] }
 handlebars = "6.4.3"
 serde = { version = "1.0.228", features = ["derive"] }

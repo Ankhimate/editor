@@ -4,9 +4,10 @@ name: Release
 #
 #   git tag v0.1.0 && git push origin v0.1.0
 #
-# Builds the editor for Windows and Linux, packages each with the licences and
-# README, and attaches both to a GitHub release. `workflow_dispatch` builds the
-# same artifacts without publishing, for checking a release before tagging one.
+# Builds the editor and MCP server for Windows and Linux, packages each with
+# the licences and README, and attaches the archives plus standalone Windows
+# executables to a GitHub release. `workflow_dispatch` builds the same
+# artifacts without publishing, for checking a release before tagging one.
 on:
   push:
     tags: ["v*"]
@@ -26,11 +27,9 @@ jobs:
           - name: linux-x86_64
             os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
-            binary: ankhimate-editor
           - name: windows-x86_64
             os: windows-latest
             target: x86_64-pc-windows-msvc
-            binary: ankhimate-editor.exe
     steps:
       - uses: actions/checkout@v4
 
@@ -62,33 +61,35 @@ jobs:
       # --locked: a release must build from the committed Cargo.lock, not from
       # whatever resolved that morning.
       - name: Build
-        run: cargo build --release --locked -p ankhimate-editor --target ${{ matrix.target }}
+        run: cargo build --release --locked -p ankhimate-editor -p ankhimate-mcp --target ${{ matrix.target }}
 
       - name: Package (Linux)
         if: runner.os == 'Linux'
         run: |
           staging="ankhimate-${{ github.ref_name }}-${{ matrix.name }}"
-          mkdir -p "$staging"
-          cp "target/${{ matrix.target }}/release/${{ matrix.binary }}" "$staging/"
+          mkdir -p "$staging" upload
+          cp "target/${{ matrix.target }}/release/ankhimate-editor" "$staging/"
+          cp "target/${{ matrix.target }}/release/ankhimate-mcp" "$staging/"
           cp README.md LICENSE-MIT LICENSE-APACHE "$staging/"
-          tar czf "$staging.tar.gz" "$staging"
-          echo "ASSET=$staging.tar.gz" >> "$GITHUB_ENV"
+          tar czf "upload/$staging.tar.gz" "$staging"
 
       - name: Package (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           $staging = "ankhimate-${{ github.ref_name }}-${{ matrix.name }}"
-          New-Item -ItemType Directory -Force $staging | Out-Null
-          Copy-Item "target/${{ matrix.target }}/release/${{ matrix.binary }}" $staging
+          New-Item -ItemType Directory -Force $staging, upload | Out-Null
+          Copy-Item "target/${{ matrix.target }}/release/ankhimate-editor.exe" $staging
+          Copy-Item "target/${{ matrix.target }}/release/ankhimate-mcp.exe" $staging
           Copy-Item README.md, LICENSE-MIT, LICENSE-APACHE $staging
-          Compress-Archive -Path $staging -DestinationPath "$staging.zip"
-          "ASSET=$staging.zip" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Compress-Archive -Path $staging -DestinationPath "upload/$staging.zip"
+          Copy-Item "target/${{ matrix.target }}/release/ankhimate-editor.exe" "upload/ankhimate-editor.exe"
+          Copy-Item "target/${{ matrix.target }}/release/ankhimate-mcp.exe" "upload/ankhimate-mcp.exe"
 
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.name }}
-          path: ${{ env.ASSET }}
+          path: upload/*
           if-no-files-found: error
 
   release:
@@ -114,5 +115,6 @@ jobs:
             > **Pre-alpha.** The `.ankh` format is not frozen and export is
             > unfinished — expect to re-rig between releases.
 
-            Download the archive for your platform, unpack it, and run
+            Download the standalone Windows executables (`ankhimate-editor.exe`,
+            `ankhimate-mcp.exe`) or unpack the archive for your platform and run
             `ankhimate-editor`. Requires a GPU with Vulkan, DX12, Metal, or GL.
