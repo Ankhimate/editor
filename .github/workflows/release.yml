@@ -109,7 +109,7 @@ jobs:
         with:
           files: artifacts/*
           generate_release_notes: true
-          draft: true
+          draft: false
           body: |
             > **Pre-alpha.** The `.ankh` format is not frozen and export is
             > unfinished — expect to re-rig between releases.

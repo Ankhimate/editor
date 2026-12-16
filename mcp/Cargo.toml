@@ -8,12 +8,12 @@ authors.workspace = true
 description = "Model Context Protocol server for Ankhimate rigs"
 
 [dependencies]
-ankhimate-core = { version = "0.1.0", path = "../core" }
-ankhimate-document = { version = "0.1.0", path = "../document" }
-ankhimate-formats = { version = "0.1.0", path = "../formats" }
-ankhimate-export = { version = "0.1.0", path = "../export" }
-ankhimate-plugins = { version = "0.1.0", path = "../plugins" }
-ankhimate-render = { version = "0.1.0", path = "../render" }
+ankhimate-core = { version = "0.1.5", path = "../core" }
+ankhimate-document = { version = "0.1.5", path = "../document" }
+ankhimate-formats = { version = "0.1.5", path = "../formats" }
+ankhimate-export = { version = "0.1.5", path = "../export" }
+ankhimate-plugins = { version = "0.1.5", path = "../plugins" }
+ankhimate-render = { version = "0.1.5", path = "../render" }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.150"
 rmcp = { version = "3.1.4", features = ["server", "transport-io"] }

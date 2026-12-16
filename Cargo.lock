@@ -204,7 +204,7 @@ dependencies = [
 
 [[package]]
 name = "ankhimate-core"
-version = "0.1.0"
+version = "0.1.5"
 dependencies = [
  "glam",
  "serde",
@@ -213,7 +213,7 @@ dependencies = [
 
 [[package]]
 name = "ankhimate-document"
-version = "0.1.0"
+version = "0.1.5"
 dependencies = [
  "ankhimate-core",
  "ankhimate-export",
@@ -228,7 +228,7 @@ dependencies = [
 
 [[package]]
 name = "ankhimate-editor"
-version = "0.1.0"
+version = "0.1.5"
 dependencies = [
  "ankhimate-core",
  "ankhimate-document",
@@ -255,7 +255,7 @@ dependencies = [
 
 [[package]]
 name = "ankhimate-export"
-version = "0.1.0"
+version = "0.1.5"
 dependencies = [
  "ankhimate-core",
  "ankhimate-formats",
@@ -269,7 +269,7 @@ dependencies = [
 
 [[package]]
 name = "ankhimate-formats"
-version = "0.1.0"
+version = "0.1.5"
 dependencies = [
  "ankhimate-core",
  "crc32fast",
@@ -288,7 +288,7 @@ dependencies = [
 
 [[package]]
 name = "ankhimate-mcp"
-version = "0.1.0"
+version = "0.1.5"
 dependencies = [
  "ankhimate-core",
  "ankhimate-document",
@@ -306,7 +306,7 @@ dependencies = [
 
 [[package]]
 name = "ankhimate-plugins"
-version = "0.1.0"
+version = "0.1.5"
 dependencies = [
  "ankhimate-core",
  "ankhimate-document",
@@ -327,7 +327,7 @@ dependencies = [
 
 [[package]]
 name = "ankhimate-render"
-version = "0.1.0"
+version = "0.1.5"
 dependencies = [
  "ankhimate-core",
  "ankhimate-document",
@@ -5546,7 +5546,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "0.1.5"
 dependencies = [
  "ankhimate-document",
  "ankhimate-formats",
